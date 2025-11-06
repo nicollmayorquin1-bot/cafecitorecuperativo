@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Café</title>
+  <style>
+  body {
+    background-color: #fff7fb; 
+    font-family: "Poppins", sans-serif;
+    color: #333;
+    text-align: center;
+    padding: 20px;
+  }
+
+  h1, h2 {
+    color: #d46a9e; 
+  }
+
+  strong, b {
+    color: #b44d84; 
+  }
+
+  hr {
+    border: 1px solid #f1c6db;
+    width: 60%;
+    margin: 15px auto;
+  }
+
+  .resultado {
+    background-color: #ffe6f2;
+    border-radius: 12px;
+    padding: 15px;
+    width: 70%;
+    margin: 20px auto;
+    box-shadow: 0 0 10px rgba(212, 106, 158, 0.2);
+  }
+
+  .buena {
+    color: #5cb85c; 
+    font-weight: bold;
+  }
+
+  .mala {
+    color: #e57373; 
+    font-weight: bold;
+  }
+  </style>
+</head>
+<body>
+  <script>
+    let supervisor = prompt("Ingresa el nombre del supervisor por favor:");
+    let lotes = [];
+    let continuar;
+
+    do {
+      let tipodecafe = prompt("Ingresa el tipo de café que procesaste (1: Suave Tradicional, 2: Intenso, 3: Exportación, 4: Orgánico, 5: Premium Especial)");
+      let producto;
+      let costokg;
+
+      switch (tipodecafe) {
+        case "1":
+          producto = "Café Suave Tradicional";
+          costokg = 8000;
+          break;
+        case "2":
+          producto = "Café Intenso";
+          costokg = 9000;
+          break;
+        case "3":
+          producto = "Café Exportación";
+          costokg = 12000;
+          break;
+        case "4":
+          producto = "Café Orgánico";
+          costokg = 13500;
+          break;
+        case "5":
+          producto = "Café Premium Especial";
+          costokg = 15000;
+          break;
+        default:
+          alert("Tipo de café no existente");
+          producto = "No registrado";
+          costokg = 0;
+      }
+
+      let kilos = parseFloat(prompt("Ingresa la cantidad de kilos procesados en este lote:")) || 0;
+      let defecto = parseFloat(prompt("Ingresa el porcentaje de defectuosos en este lote (%):")) || 0;
+
+      let calidad;
+      if (defecto < 2) {
+        calidad = "Calidad excelente";
+      } else if (defecto < 5) {
+        calidad = "Buena calidad";
+      } else if (defecto < 8) {
+        calidad = "Aceptable";
+      } else if (defecto < 1.0) {
+        calidad = "Deficiente";
+      } else {
+        calidad = "Rechazado";
+      }
+
+      lotes.push({  kilos: kilos, defecto: defecto, calidad: calidad, producto: producto,  costokg: costokg });
+
+      continuar = prompt("¿Deseas registrar otro lote?").toLowerCase();
+    } while (continuar === "si");
+
+    
+    let totalkilos = 0;
+    let totaldefectuosos = 0;
+    let costoTotal = 0;
+
+    for (let i = 0; i < lotes.length; i++) {
+      totalkilos += lotes[i].kilos;
+      totaldefectuosos += (lotes[i].kilos * lotes[i].defecto) / 100;
+      costoTotal += lotes[i].kilos * lotes[i].costokg;
+    }
+
+    let porcentajeTotal = (totaldefectuosos / totalkilos) * 100;
+
+    document.write("<h2>Reporte de Producción - Café Andino S.A.S.</h2>");
+    document.write("<strong>Supervisor:</strong> " + supervisor + "<br><hr>");
+
+    for (let i = 0; i < lotes.length; i++) {
+      document.write("<b>Lote " + (i + 1) + ":</b> " + 
+                     lotes[i].kilos + " kg de <b>" + lotes[i].producto + "</b>, " + 
+                     lotes[i].defecto + "% defectuosos → " + 
+                     lotes[i].calidad + "<br>");
+    }
+
+    document.write("<hr>");
+    document.write("<strong>Total kilos procesados:</strong> " + totalkilos + " kg<br>");
+    document.write("<strong>Total kilos defectuosos:</strong> " + totaldefectuosos.toFixed(2) + " kg<br>");
+    document.write("<strong>Porcentaje total defectuoso:</strong> " + porcentajeTotal.toFixed(2) + "%<br>");
+    document.write("<strong>Costo total de producción:</strong> $" + costoTotal.toLocaleString());
+  </script>
+</body>
+</html>
